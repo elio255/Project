@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flight Plan</title>
+    <link rel="stylesheet" href="flight-plan.css" />
+  </head>
+
+  <body>
+    <div class="card">
+      <div class="headerRow">
+        <h2 class="pageTitle">Flight Plan</h2>
+        <a href="index.html" class="linkBtn">Back</a>
+      </div>
+
+      <div class="topActions">
+        <button id="newBtn" class="primaryBtn">New</button>
+      </div>
+
+      <div id="flightsGrid" class="flightsGrid"></div>
+    </div>
+    <div id="modalOverlay" class="modalOverlay hidden">
+      <div class="modal">
+        <div class="modalHeader">
+          <h3 id="modalTitle" class="modalTitle">New Flight</h3>
+          <button id="closeModalBtn" class="iconBtn" aria-label="Close">✕</button>
+        </div>
+
+        <form id="flightForm" class="form">
+          <div class="formGrid">
+            <label class="field">
+              <span>Flight Date</span>
+              <input id="flightDate" type="date" required />
+            </label>
+
+            <label class="field">
+              <span>Flight Time</span>
+              <input id="flightTime" type="time" required />
+            </label>
+
+            <label class="field checkboxField">
+              <span>Recurrent</span>
+              <input id="isRecurrent" type="checkbox" />
+            </label>
+
+            <div class="field full">
+              <span>Which Days</span>
+              <div class="daysRow" id="daysRow">
+                <label class="dayChip"><input type="checkbox" value="Mon" />Mon</label>
+                <label class="dayChip"><input type="checkbox" value="Tue" />Tue</label>
+                <label class="dayChip"><input type="checkbox" value="Wed" />Wed</label>
+                <label class="dayChip"><input type="checkbox" value="Thu" />Thu</label>
+                <label class="dayChip"><input type="checkbox" value="Fri" />Fri</label>
+                <label class="dayChip"><input type="checkbox" value="Sat" />Sat</label>
+                <label class="dayChip"><input type="checkbox" value="Sun" />Sun</label>
+              </div>
+              <small class="hint">If not recurrent, days can be empty.</small>
+            </div>
+
+            <label class="field">
+              <span>Effective Start Date</span>
+              <input id="effectiveStart" type="date" />
+            </label>
+
+            <label class="field">
+              <span>Effective End Date</span>
+              <input id="effectiveEnd" type="date" />
+            </label>
+
+            <label class="field">
+              <span>Flight No.</span>
+              <input id="flightNo" type="text" placeholder="e.g. ME201" required />
+            </label>
+
+            <label class="field">
+              <span>Aircraft</span>
+              <input id="aircraft" type="text" placeholder="e.g. A320" required />
+            </label>
+
+            <label class="field">
+              <span>Start Location</span>
+              <input id="startLocation" type="text" placeholder="e.g. BEY" required />
+            </label>
+
+            <label class="field">
+              <span>Destination</span>
+              <input id="destination" type="text" placeholder="e.g. DXB" required />
+            </label>
+
+            <label class="field">
+              <span>Aircraft Capacity</span>
+              <input id="capacity" type="number" min="1" placeholder="e.g. 180" required />
+            </label>
+          </div>
+
+          <div class="formActions">
+            <button type="button" id="cancelBtn" class="secondaryBtn">Cancel</button>
+            <button type="submit" class="primaryBtn" id="saveBtn">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/typescript@latest/lib/typescript.js"></script>
+    <script>
+      (async function () {
+        try {
+          if (!window.ts) throw new Error("TypeScript compiler failed to load.");
+
+          const res = await fetch("./flight-plan.ts");
+          if (!res.ok) throw new Error("Failed to fetch flight-plan.ts: " + res.status);
+
+          const tsSrc = await res.text();
+          const js = ts.transpile(tsSrc, {
+            target: ts.ScriptTarget.ES2019,
+            module: ts.ModuleKind.None,
+            strict: true,
+          });
+
+          const s = document.createElement("script");
+          s.textContent = js;
+          document.body.appendChild(s);
+        } catch (e) {
+          console.error(e);
+          alert("Error running TypeScript: " + (e && e.message ? e.message : String(e)));
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orders</title>
+    <link rel="stylesheet" href="orders.css" />
+  </head>
+
+  <body>
+    <div class="card">
+      <div class="headerRow">
+        <h2 class="pageTitle">Orders</h2>
+        <a href="index.html" class="linkBtn">Back</a>
+      </div>
+
+      <div class="topActions">
+        <button id="newOrderBtn" class="primaryBtn">New</button>
+      </div>
+
+      <div id="ordersGrid" class="ordersGrid"></div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modalOverlay" class="modalOverlay hidden">
+      <div class="modal">
+        <div class="modalHeader">
+          <h3 id="modalTitle" class="modalTitle">New Order</h3>
+          <button id="closeModalBtn" class="iconBtn" aria-label="Close">✕</button>
+        </div>
+
+        <form id="orderForm" class="form">
+          <div class="formGrid">
+            <label class="field">
+              <span>Order date</span>
+              <input id="orderDate" type="date" required />
+            </label>
+
+            <label class="field">
+              <span>Delivery date</span>
+              <input id="deliveryDate" type="date" required />
+            </label>
+
+            <label class="field">
+              <span>Lebanese food item</span>
+              <select id="item" required></select>
+            </label>
+
+            <label class="field">
+              <span>Quantity</span>
+              <input id="quantity" type="number" min="1" placeholder="e.g. 2" required />
+            </label>
+
+            <label class="field">
+              <span>Ordered by</span>
+              <select id="orderBy" required></select>
+            </label>
+
+            <div class="field full">
+              <span>Assign to flight(s)</span>
+              <div id="flightsPicker" class="pickerBox"></div>
+              <small class="hint">Select one or more flights.</small>
+            </div>
+
+            <label class="field full">
+              <span>Comments</span>
+              <textarea id="comments" rows="3" placeholder="Optional..."></textarea>
+            </label>
+          </div>
+
+          <div class="formActions">
+            <button type="button" id="cancelBtn" class="secondaryBtn">Cancel</button>
+            <button type="submit" class="primaryBtn" id="saveBtn">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- TypeScript compiler -->
+    <script src="https://cdn.jsdelivr.net/npm/typescript@latest/lib/typescript.js"></script>
+
+    <!-- Compile orders.ts -> JS and run -->
+    <script>
+      (async function () {
+        try {
+          if (!window.ts) throw new Error("TypeScript compiler failed to load.");
+
+          const res = await fetch("./orders.ts");
+          if (!res.ok) throw new Error("Failed to fetch orders.ts: " + res.status);
+
+          const tsSrc = await res.text();
+          const js = ts.transpile(tsSrc, {
+            target: ts.ScriptTarget.ES2019,
+            module: ts.ModuleKind.None,
+            strict: true,
+          });
+
+          const s = document.createElement("script");
+          s.textContent = js;
+          document.body.appendChild(s);
+        } catch (e) {
+          console.error(e);
+          alert("Error running TypeScript: " + (e && e.message ? e.message : String(e)));
+        }
+      })();
+    </script>
+  </body>
+</html>

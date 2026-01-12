@@ -1,0 +1,57 @@
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  margin: 0;
+  padding: 24px;
+  background: #0b1020;
+  color: #e7eaf3;
+}
+
+.card {
+  max-width: 720px;
+  margin: 15% auto 0;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.ButtonDesigns {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+}
+
+.ButtonDesigns a {
+  text-decoration: none;
+}
+
+.ButtonDesigns button {
+  padding: 12px 22px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: linear-gradient(
+    135deg,
+    rgba(79, 124, 255, 0.9),
+    rgba(60, 95, 220, 0.9)
+  );
+  color: #e7eaf3;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(79, 124, 255, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.ButtonDesigns button:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 8px 24px rgba(79, 124, 255, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.ButtonDesigns button:active {
+  transform: translateY(1px);
+  box-shadow: 0 4px 12px rgba(79, 124, 255, 0.3),
+    inset 0 2px 4px rgba(0, 0, 0, 0.25);
+}
